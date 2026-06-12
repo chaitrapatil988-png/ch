@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volunteer — Stackly Global</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  
+  <style>
+    /* ─── VOLUNTEER SPECIFIC ─── */
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: clamp(60px, 8vw, 100px); }
+    .benefit-card { padding: 36px 24px; text-align: center; }
+    .benefit-icon {
+      width: 60px; height: 60px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; margin: 0 auto 20px;
+      font-size: 1.5rem;
+    }
+    .benefit-icon.emerald { background: rgba(37, 99, 235, 0.12); color: var(--primary); border: 1px solid rgba(37, 99, 235, 0.2); }
+    .benefit-icon.cyan { background: rgba(6, 182, 212, 0.12); color: var(--secondary); border: 1px solid rgba(6, 182, 212, 0.2); }
+    .benefit-icon.amber { background: rgba(6, 182, 212, 0.12); color: var(--accent); border: 1px solid rgba(6, 182, 212, 0.2); }
+    
+    .benefit-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; color: #fff; text-transform: uppercase; }
+    .benefit-desc { font-size: 0.88rem; color: var(--text-sec); line-height: 1.6; }
+
+    .vol-layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: start; }
+    .vol-form-card { padding: 40px; }
+    .form-group select {
+      width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 18px; color: var(--text); font-family: var(--font-body);
+      font-size: 0.9rem; transition: all var(--transition-fast);
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394A3B8'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center; background-size: 20px;
+    }
+    .form-group select:focus {
+      outline: none; border-color: var(--primary); background: rgba(255, 255, 255, 0.06);
+    }
+    .form-group textarea {
+      width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 18px; color: var(--text); font-family: var(--font-body);
+      font-size: 0.9rem; transition: all var(--transition-fast); resize: vertical; min-height: 120px;
+    }
+    .form-group textarea:focus {
+      outline: none; border-color: var(--primary); background: rgba(255, 255, 255, 0.06);
+    }
+    .vol-info-panel h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 850; margin-bottom: 20px; color: #fff; }
+    .vol-info-panel p { font-size: 0.98rem; color: var(--text-sec); line-height: 1.8; margin-bottom: 30px; }
+    .vol-info-steps { display: flex; flex-direction: column; gap: 24px; }
+    .vol-info-step { display: flex; gap: 20px; }
+    .vol-point-icon {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--primary-light); color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.3); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .vol-step-body h4 { font-family: var(--font-display); font-size: 0.88rem; font-weight: 700; color: #fff; text-transform: uppercase; margin-bottom: 6px; }
+    .vol-step-body p { font-size: 0.88rem; color: var(--text-sec); line-height: 1.6; margin-bottom: 0; }
+
+    @media(max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 800px) {
+      .vol-layout { grid-template-columns: 1fr; gap: 40px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/logo.webp" alt="Stackly Logo" class="loader-logo-img"/>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.webp" alt="Stackly Global Logo"/>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="programs.html" class="nav-link">Our Programs</a></li>
+        <li><a href="volunteer.html" class="nav-link active">Volunteers</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="donate.html" class="btn btn-primary btn-sm btn-pulse"><i class="fas fa-heart"></i> Donate Now</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open Navigation">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="programs.html" class="nav-link">Our Programs</a>
+    <a href="volunteer.html" class="nav-link active">Volunteers</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="login.html" class="btn btn-outline w-full" style="justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="donate.html" class="btn btn-primary w-full" style="justify-content:center;"><i class="fas fa-heart"></i> Donate Now</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-bg" style="background-image:url('images/education_hero.webp')"></div>
+    <div class="page-header-overlay" style="background: linear-gradient(180deg, rgba(9, 13, 22, 0.6) 0%, var(--bg) 100%);"></div>
+    <div class="page-header-content container">
+      <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Volunteers</span></div>
+      <h1>Join the Field Squads</h1>
+      <p>Lend your time, expertise, and heart. Together, we tutor children, assist in health camps, and operate clean water micro-plants.</p>
+    </div>
+  </div>
+
+  <!-- Why Volunteer Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-star"></i> Benefits</div>
+        <h2 class="section-title">Enrich Your Life By <span>Helping Others</span></h2>
+        <p class="section-desc">As a Stackly volunteer, you directly build grids of care, gaining valuable social coordination skills and certificate tokens.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <!-- Benefit 1 -->
+        <div class="glass-card benefit-card">
+          <div class="benefit-icon emerald"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3 class="benefit-title">Direct Social Impact</h3>
+          <p class="benefit-desc">See the physical change in kids' faces as you host learning camps or serve nutritious food meals.</p>
+        </div>
+        <!-- Benefit 2 -->
+        <div class="glass-card benefit-card">
+          <div class="benefit-icon cyan"><i class="fas fa-people-arrows"></i></div>
+          <h3 class="benefit-title">Vocation Skills</h3>
+          <p class="benefit-desc">Gain professional experience in medical camp logistics, water tech management, or education mapping.</p>
+        </div>
+        <!-- Benefit 3 -->
+        <div class="glass-card benefit-card">
+          <div class="benefit-icon amber"><i class="fas fa-file-signature"></i></div>
+          <h3 class="benefit-title">Recognised Vouching</h3>
+          <p class="benefit-desc">Receive official recommendation letters, work diaries, and service credit tokens log keys.</p>
+        </div>
+        <!-- Benefit 4 -->
+        <div class="glass-card benefit-card">
+          <div class="benefit-icon emerald"><i class="fas fa-handshake-angle"></i></div>
+          <h3 class="benefit-title">Caring Outpost Network</h3>
+          <p class="benefit-desc">Work closely with certified pediatricians, clean energy engineers, and social policy experts.</p>
+        </div>
+      </div>
+
+      <!-- Form & Instructions Layout -->
+      <div class="vol-layout">
+        <div class="glass-card vol-form-card">
+          <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800; margin-bottom:24px; color:#fff; border-bottom:1px solid var(--border); padding-bottom:12px;">Humanitarian Application</h3>
+          
+          <form id="volunteerForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="volName" class="form-input" placeholder="e.g. Anand Sen" required/>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="volEmail" class="form-input" placeholder="e.g. anand@example.com" required/>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" id="volPhone" class="form-input" placeholder="e.g. 9876543210" required/>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;" class="split-layout">
+              <div class="form-group">
+                <label class="form-label">Select Action Squad</label>
+                <select id="volSquad" required>
+                  <option value="" disabled selected>Select a Squad</option>
+                  <option value="education">Education Squad (Tutoring)</option>
+                  <option value="medical">Medical Camp Helpers</option>
+                  <option value="water">Clean Water Tech Ops</option>
+                  <option value="hunger">ZeroHunger Kitchen Staff</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Availability</label>
+                <select id="volAvailability" required>
+                  <option value="" disabled selected>Select Availability</option>
+                  <option value="weekends">Weekends Only</option>
+                  <option value="part-time">Part-time (10-20 hrs/wk)</option>
+                  <option value="full-time">Full-time deployments</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Prior Experience / Why Join?</label>
+              <textarea id="volMessage" placeholder="Tell us how you would like to help..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px; justify-content:center;"><i class="fas fa-check"></i> Submit Application</button>
+          </form>
+        </div>
+
+        <div class="vol-info-panel">
+          <h3>Vetting Checklist</h3>
+          <p>We review applications on a weekly cycle. Vetted volunteers undergo quick phone interviews before squad assignments.</p>
+          
+          <div class="vol-info-steps">
+            <div class="vol-info-step">
+              <div class="vol-point-icon">1</div>
+              <div class="vol-step-body">
+                <h4>Credentials check</h4>
+                <p>Our squad leaders review location availability and matching camp requirements in nearby districts.</p>
+              </div>
+            </div>
+            <div class="vol-info-step">
+              <div class="vol-point-icon">2</div>
+              <div class="vol-step-body">
+                <h4>Briefing Call</h4>
+                <p>A quick 15-minute onboarding phone call discussing field camps, timings, and code of conduct rules.</p>
+              </div>
+            </div>
+            <div class="vol-info-step">
+              <div class="vol-point-icon">3</div>
+              <div class="vol-step-body">
+                <h4>Outpost Deployment</h4>
+                <p>Welcome to Stackly! Get your official Stackly field card, T-shirt, and coordinate assignments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <a href="index.html" class="nav-logo" style="font-size:1.3rem;">
+              <img src="images/logo.webp" alt="Stackly Global Logo"/>
+            </a>
+          </div>
+          <p class="footer-desc">A transparent metrics-driven humanitarian platform mapping donations directly to local healthcare, nutrition, and schooling outcomes.</p>
+                    <div class="footer-socials">
+            <a href="404.html" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Twitter X"><i class="fab fa-x-twitter"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+            <li><a href="volunteer.html" class="footer-link"><i class="fas fa-chevron-right"></i> Volunteers</a></li>
+            <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Focus Areas</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Digital Schooling</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pediatric Care</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Clean Water Plants</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Nutrition Hubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Dispatch</h4>
+          <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:16px;">Subscribe for fast, monthly audit updates and school diaries.</p>
+          <form class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Your Email Address" required/>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Stackly Global Foundation. All rights reserved. Registered 501(c)(3) nonprofit.</div>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+          <a href="#" class="footer-bottom-link">Audit Reports</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

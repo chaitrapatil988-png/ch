@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Campaigns — Stackly Global</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  
+  <style>
+    /* ─── PROGRAMS SPECIFIC STYLES ─── */
+    .prog-stats-strip {
+      background: linear-gradient(90deg, #090D16 0%, #0F1B2F 50%, #090D16 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 30px 0;
+    }
+    .prog-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .prog-stat-item {
+      text-align: center; padding: 10px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .prog-stat-item:last-child { border-right: none; }
+    .prog-stat-num {
+      font-family: var(--font-display); font-size: 2.2rem; font-weight: 800;
+      color: #fff; line-height: 1; margin-bottom: 8px;
+    }
+    .prog-stat-label {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--text-sec);
+    }
+
+    .filter-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin: 48px 0 40px;
+    }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: var(--radius-full);
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.02);
+      color: var(--text-sec); font-family: var(--font-body);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .filter-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .filter-btn.active {
+      background: var(--primary); color: #090D16; border-color: var(--primary);
+      box-shadow: var(--shadow-blue);
+    }
+
+    .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .prog-card {
+      display: flex; flex-direction: column; opacity: 0;
+      transition: opacity var(--transition-slow) ease, transform var(--transition);
+    }
+    .prog-thumb { position: relative; overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .prog-thumb img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease; }
+    .prog-card:hover .prog-thumb img { transform: scale(1.06); }
+    
+    .prog-status {
+      position: absolute; top: 16px; right: 16px;
+      font-size: 0.68rem; font-weight: 800; padding: 5px 12px;
+      border-radius: var(--radius-full); letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .prog-status.active { background: rgba(255, 107, 74, 0.85); color: #090D16; }
+    .prog-status.open { background: rgba(155, 93, 229, 0.85); color: #fff; }
+    .prog-status.upcoming { background: rgba(6, 182, 212, 0.85); color: #090D16; }
+
+    .prog-cat-badge {
+      position: absolute; top: 16px; left: 16px;
+      font-size: 0.68rem; font-weight: 800; padding: 5px 12px;
+      border-radius: var(--radius-full); background: rgba(9, 13, 22, 0.8);
+      color: #fff; border: 1px solid var(--border);
+      letter-spacing: 1px; text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+    .prog-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .prog-name {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 12px; line-height: 1.4; color: #fff;
+    }
+    .prog-desc { font-size: 0.88rem; color: var(--text-sec); margin-bottom: 20px; line-height: 1.6; }
+    .prog-meta-row { display: flex; gap: 16px; margin-bottom: 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+    .prog-meta { font-size: 0.78rem; color: var(--text-sec); display: inline-flex; align-items: center; gap: 6px; }
+    .prog-meta i { color: var(--primary); }
+
+    .prog-progress { margin-bottom: 24px; }
+    .prog-prog-header { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+    .prog-prog-raised { color: var(--primary); }
+    .prog-prog-goal { color: var(--text-muted); }
+    
+    .prog-actions { display: flex; gap: 12px; margin-top: auto; }
+    .prog-actions .btn { flex: 1; justify-content: center; }
+
+    @media(max-width: 960px) { .prog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(max-width: 680px) {
+      .prog-grid { grid-template-columns: 1fr; }
+      .prog-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .prog-stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .prog-stat-item:nth-child(2), .prog-stat-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/logo.webp" alt="Stackly Logo" class="loader-logo-img"/>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.webp" alt="Stackly Global Logo"/>
+        
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="programs.html" class="nav-link active">Our Programs</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteers</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="donate.html" class="btn btn-primary btn-sm btn-pulse"><i class="fas fa-heart"></i> Donate Now</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open Navigation">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="programs.html" class="nav-link active">Our Programs</a>
+    <a href="volunteer.html" class="nav-link">Volunteers</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="login.html" class="btn btn-outline w-full" style="justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="donate.html" class="btn btn-primary w-full" style="justify-content:center;"><i class="fas fa-heart"></i> Donate Now</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-bg" style="background-image:url('images/education_hero.webp')"></div>
+    <div class="page-header-overlay"></div>
+    <div class="page-header-content container">
+      <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Our Programs</span></div>
+      <h1>Active Aid Campaigns</h1>
+      <p>Direct, transparent humanitarian programs. Track school weeks funded, clinics stocked, and kitchens run in remote regions.</p>
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <section class="prog-stats-strip">
+    <div class="container">
+      <div class="prog-stats-grid">
+        <div class="prog-stat-item">
+          <div class="prog-stat-num" data-counter data-target="120" data-suffix="K">0</div>
+          <div class="prog-stat-label">Students Educated</div>
+        </div>
+        <div class="prog-stat-item">
+          <div class="prog-stat-num" data-counter data-target="50" data-suffix="K">0</div>
+          <div class="prog-stat-label">Patients Treated</div>
+        </div>
+        <div class="prog-stat-item">
+          <div class="prog-stat-num" data-counter data-target="82" data-suffix="">0</div>
+          <div class="prog-stat-label">Water Filtration Plants</div>
+        </div>
+        <div class="prog-stat-item">
+          <div class="prog-stat-num" data-counter data-target="1.2" data-suffix="M">0</div>
+          <div class="prog-stat-label">Meals Served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid Section -->
+  <section class="section">
+    <div class="container">
+      
+      <!-- Filter Tabs -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all"><i class="fas fa-border-all"></i> All Projects</button>
+        <button class="filter-btn" data-filter="education"><i class="fas fa-graduation-cap"></i> Education</button>
+        <button class="filter-btn" data-filter="medical"><i class="fas fa-stethoscope"></i> Healthcare</button>
+        <button class="filter-btn" data-filter="water"><i class="fas fa-droplet"></i> Clean Water</button>
+        <button class="filter-btn" data-filter="hunger"><i class="fas fa-bowl-food"></i> Hunger Relief</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="prog-grid">
+
+        <!-- Education Grid Project -->
+        <div class="glass-card prog-card" data-category="education">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Education</span>
+            <span class="prog-status active">Active</span>
+            <img src="images/education_hero.webp" alt="Digital School Sponsorships"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">Rural Digital Classroom Sponsorships</h3>
+            <p class="prog-desc">Setting up solar-powered tablet hubs and buying learning material kits for underprivileged children in forest settlements.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (Odisha)</span>
+              <span class="prog-meta"><i class="fas fa-school"></i> 12 Centers</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹28,00,000 Raised</span>
+                <span class="prog-prog-goal">₹40,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-primary btn-sm"><i class="fas fa-heart"></i> Sponsor Child</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pediatric Surgeries Project -->
+        <div class="glass-card prog-card" data-category="medical">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Healthcare</span>
+            <span class="prog-status active">Active</span>
+            <img src="images/medical_hero.webp" alt="Pediatric Heart Surgeries Fund"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">Pediatric Critical Surgeries Fund</h3>
+            <p class="prog-desc">Covering critical surgical bills (cardio and orthopedic operations) for children whose families live below poverty indices.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (All State)</span>
+              <span class="prog-meta"><i class="fas fa-hospital"></i> 150 Children</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹51,00,000 Raised</span>
+                <span class="prog-prog-goal">₹60,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-cyan btn-sm"><i class="fas fa-heart-pulse"></i> Fund Surgery</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solar Water filtration plants -->
+        <div class="glass-card prog-card" data-category="water">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Clean Water</span>
+            <span class="prog-status open">Open</span>
+            <img src="images/water_hero.webp" alt="Solar Village Water Filtration Plants"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">Solar-Powered Village Water Micro-Plants</h3>
+            <p class="prog-desc">Installing decentralized reverse osmosis filtration systems running on solar micro-grids to remove fluoride and lead.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (Rajasthan)</span>
+              <span class="prog-meta"><i class="fas fa-faucet-drip"></i> 8 Village Plants</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹18,00,000 Raised</span>
+                <span class="prog-prog-goal">₹30,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-primary btn-sm"><i class="fas fa-droplet"></i> Fund Plant</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Community Meal kitchen Hubs -->
+        <div class="glass-card prog-card" data-category="hunger">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Zero Hunger</span>
+            <span class="prog-status active">Active</span>
+            <img src="images/hunger_hero.webp" alt="ZeroHunger Daily Meal Hubs"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">ZeroHunger Daily Kitchen Hubs</h3>
+            <p class="prog-desc">Running clean kitchen setups that buy grain from local farmers to prepare and deliver hot daily meals to poor children.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (Urban Slums)</span>
+              <span class="prog-meta"><i class="fas fa-bowl-food"></i> 2,000 Meals Daily</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹22,50,000 Raised</span>
+                <span class="prog-prog-goal">₹50,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-primary btn-sm"><i class="fas fa-bowl-rice"></i> Sponsor Meals</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Remote Tribal education -->
+        <div class="glass-card prog-card" data-category="education">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Education</span>
+            <span class="prog-status upcoming">Upcoming</span>
+            <img src="images/education_hero.webp" alt="Remote Tribal Digital Classrooms"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">Remote Tribal Digital Classrooms</h3>
+            <p class="prog-desc">Establishing satellite connected community centers in remote jungle areas to bridge basic literacy gaps.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (Jharkhand)</span>
+              <span class="prog-meta"><i class="fas fa-satellite-dish"></i> 15 Villages</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹10,00,000 Raised</span>
+                <span class="prog-prog-goal">₹25,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-primary btn-sm"><i class="fas fa-book"></i> Sponsor Classroom</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Clinics Health Camps -->
+        <div class="glass-card prog-card" data-category="medical">
+          <div class="prog-thumb">
+            <span class="prog-cat-badge">Healthcare</span>
+            <span class="prog-status open">Open</span>
+            <img src="images/medical_hero.webp" alt="Mobile Clinic Health Camps"/>
+          </div>
+          <div class="prog-body">
+            <h3 class="prog-name">Mobile Clinical Health Camps</h3>
+            <p class="prog-desc">Deploying medical vans loaded with testing kits, pediatricians, and clean vaccines directly to rural communities.</p>
+            <div class="prog-meta-row">
+              <span class="prog-meta"><i class="fas fa-location-dot"></i> India (Bihar)</span>
+              <span class="prog-meta"><i class="fas fa-truck-medical"></i> 5 District Vans</span>
+            </div>
+            <div class="prog-progress">
+              <div class="prog-prog-header">
+                <span class="prog-prog-raised">₹24,75,000 Raised</span>
+                <span class="prog-prog-goal">₹45,00,000 Goal</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 55%"></div>
+              </div>
+            </div>
+            <div class="prog-actions">
+              <a href="donate.html" class="btn btn-cyan btn-sm"><i class="fas fa-truck-medical"></i> Fund Clinic Vans</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <a href="index.html" class="nav-logo" style="font-size:1.3rem;">
+              <img src="images/logo.webp" alt="Stackly Global Logo"/>
+              
+            </a>
+          </div>
+          <p class="footer-desc">A transparent metrics-driven humanitarian platform mapping donations directly to local healthcare, nutrition, and schooling outcomes.</p>
+                    <div class="footer-socials">
+            <a href="404.html" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Twitter X"><i class="fab fa-x-twitter"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+            <li><a href="volunteer.html" class="footer-link"><i class="fas fa-chevron-right"></i> Volunteers</a></li>
+            <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Focus Areas</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Digital Schooling</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pediatric Care</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Clean Water Plants</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Nutrition Hubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Dispatch</h4>
+          <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:16px;">Subscribe for fast, monthly audit updates and school diaries.</p>
+          <form class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Your Email Address" required/>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Stackly Global Foundation. All rights reserved. Registered 501(c)(3) nonprofit.</div>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+          <a href="#" class="footer-bottom-link">Audit Reports</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

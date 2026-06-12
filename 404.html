@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 Page Not Found — Stackly Global</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>"/>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  
+  <style>
+    .error-container {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: calc(100vh - 350px); text-align: center; padding: 80px 24px;
+      position: relative; z-index: 2;
+    }
+    .error-code {
+      font-family: var(--font-display); font-size: clamp(6rem, 15vw, 10rem); font-weight: 800;
+      line-height: 1; margin-bottom: 20px; letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px rgba(6, 182, 212, 0.2));
+    }
+    .error-title {
+      font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800; color: #fff; margin-bottom: 16px;
+    }
+    .error-desc {
+      font-size: 1.05rem; color: var(--text-sec); max-width: 500px; margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+    .error-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/logo.webp" alt="Stackly Logo" class="loader-logo-img"/>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.webp" alt="Stackly Global Logo"/>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="programs.html" class="nav-link">Our Programs</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteers</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="donate.html" class="btn btn-primary btn-sm btn-pulse"><i class="fas fa-heart"></i> Donate Now</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open Navigation">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="programs.html" class="nav-link">Our Programs</a>
+    <a href="volunteer.html" class="nav-link">Volunteers</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="login.html" class="btn btn-outline w-full" style="justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="donate.html" class="btn btn-primary w-full" style="justify-content:center;"><i class="fas fa-heart"></i> Donate Now</a>
+    </div>
+  </div>
+
+  <!-- Error Showcase Section -->
+  <div class="container">
+    <div class="error-container">
+      <div class="error-code">404</div>
+      <h1 class="error-title">Coordinates Out of Range</h1>
+      <p class="error-desc">The digital outpost coordinates you entered do not exist on our map. Let's redirect you back to active telemetry campaigns.</p>
+      <div class="error-btns">
+        <button onclick="if(document.referrer){history.back()}else{location.href='index.html'}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Go Back</button>
+        <a href="index.html" class="btn btn-outline"><i class="fas fa-home"></i> Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <a href="index.html" class="nav-logo" style="font-size:1.3rem;">
+              <img src="images/logo.webp" alt="Stackly Global Logo"/>
+            </a>
+          </div>
+          <p class="footer-desc">A transparent metrics-driven humanitarian platform mapping donations directly to local healthcare, nutrition, and schooling outcomes.</p>
+                    <div class="footer-socials">
+            <a href="404.html" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Twitter X"><i class="fab fa-x-twitter"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+            <li><a href="volunteer.html" class="footer-link"><i class="fas fa-chevron-right"></i> Volunteers</a></li>
+            <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Focus Areas</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Digital Schooling</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pediatric Care</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Clean Water Plants</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Nutrition Hubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Dispatch</h4>
+          <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:16px;">Subscribe for fast, monthly audit updates and school diaries.</p>
+          <form class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Your Email Address" required/>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Stackly Global Foundation. All rights reserved. Registered 501(c)(3) nonprofit.</div>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+          <a href="#" class="footer-bottom-link">Audit Reports</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>

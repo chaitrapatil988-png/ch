@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Stackly Global — Empowering lives through digital education, healthcare funding, clean water, and hunger relief programs worldwide."/>
+  <title>Stackly Global — Give Hope. Change Lives.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>"/>
+  
+  <!-- Vendor Stylesheets -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/main.css"/>
+</head>
+<body>
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <img src="images/logo.webp" alt="Stackly Logo" class="loader-logo-img"/>
+  </div>
+
+  <!-- ════ NAVBAR ════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo.webp" alt="Stackly Global Logo"/>
+        
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="programs.html" class="nav-link">Our Programs</a></li>
+        <li><a href="volunteer.html" class="nav-link">Volunteers</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="donate.html" class="btn btn-primary btn-sm btn-pulse"><i class="fas fa-heart"></i> Donate Now</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Open Navigation">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Dropdown Nav -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="programs.html" class="nav-link">Our Programs</a>
+    <a href="volunteer.html" class="nav-link">Volunteers</a>
+    <a href="about.html" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
+      <a href="login.html" class="btn btn-outline w-full" style="justify-content:center;"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="donate.html" class="btn btn-primary w-full" style="justify-content:center;"><i class="fas fa-heart"></i> Donate Now</a>
+    </div>
+  </div>
+
+  <!-- ════ HERO SWIPER SLIDER ════ -->
+  <div class="swiper hero-swiper" id="heroSwiper">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1: Education -->
+      <div class="swiper-slide">
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/education_hero.webp')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge"><div class="hero-badge-dot"></div> Education Initiative • Active Drive</div>
+            <h1 class="hero-title">Every Child<br>Deserves <span>Education</span></h1>
+            <p class="hero-subtitle">120,000+ children in digital classrooms across 45 countries. Sponsor tablet learning kits, books, and trained local educators today.</p>
+            <div class="hero-btns">
+              <a href="donate.html" class="btn btn-primary btn-lg"><i class="fas fa-heart"></i> Support Schooling</a>
+              <a href="programs.html" class="btn btn-ghost btn-lg"><i class="fas fa-graduation-cap"></i> View Classrooms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Healthcare -->
+      <div class="swiper-slide">
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/medical_hero.webp')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:rgba(6, 182, 212, 0.25);"><div class="hero-badge-dot" style="background:var(--secondary); box-shadow: 0 0 8px var(--secondary);"></div> Critical Care • Pediatric Support</div>
+            <h1 class="hero-title">Healthy Lives.<br><span>Brighter Futures.</span></h1>
+            <p class="hero-subtitle">Covering pediatric heart surgeries, mobile health camps, and vital medicines for families who are unable to afford critical clinical treatment.</p>
+            <div class="hero-btns">
+              <a href="donate.html" class="btn btn-cyan btn-lg"><i class="fas fa-stethoscope"></i> Fund Surgeries</a>
+              <a href="volunteer.html" class="btn btn-ghost btn-lg"><i class="fas fa-user-md"></i> Volunteer as Doc</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Clean Water -->
+      <div class="swiper-slide">
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/water_hero.webp')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-glow);"><div class="hero-badge-dot" style="background:var(--primary); box-shadow: 0 0 8px var(--primary);"></div> Clean Water • Station Building</div>
+            <h1 class="hero-title">Pure Tap Water<br>For <span>Drought Villages</span></h1>
+            <p class="hero-subtitle">Building solar-powered community filtration plants that remove arsenic, fluoride, and bacteria to supply fresh water to rural families.</p>
+            <div class="hero-btns">
+              <a href="donate.html" class="btn btn-primary btn-lg"><i class="fas fa-droplet"></i> Sponsor Plant</a>
+              <a href="programs.html" class="btn btn-ghost btn-lg"><i class="fas fa-faucet-drip"></i> Read Tech Plans</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Hunger Relief -->
+      <div class="swiper-slide">
+        <div class="hero-slide">
+          <div class="hero-slide-bg" style="background-image:url('images/hunger_hero.webp')"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-badge"><div class="hero-badge-dot"></div> Zero Hunger • Kitchen Scaling</div>
+            <h1 class="hero-title">Zero Hunger.<br><span>Nutritious Meals.</span></h1>
+            <p class="hero-subtitle">Running local community kitchen hubs that serve hot, balanced daily meals to schoolchildren, combating severe pediatric malnutrition.</p>
+            <div class="hero-btns">
+              <a href="donate.html" class="btn btn-primary btn-lg"><i class="fas fa-bowl-food"></i> Support Meals</a>
+              <a href="volunteer.html" class="btn btn-ghost btn-lg"><i class="fas fa-users-line"></i> Join Kitchen Staff</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    <!-- Swiper Controls -->
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- ════ LIVE STATISTICS TICKER ════ -->
+  <div class="ticker">
+    <div class="container">
+      <div class="ticker-inner">
+        <div class="ticker-label"><i class="fas fa-bolt"></i> LIVE UPDATES</div>
+        <div class="ticker-track">
+          <div class="ticker-content">
+            <span class="ticker-item"><span class="ticker-dot"></span> 1,200 meals served today in rural Odisha</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> Medical camp active in Rajasthan — 340 patients treated</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> ₹50 Lakh raised in Winter Donation Drive</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> Clean Water Station active in Maharashtra — 500+ families supplied</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> 80 new students enrolled this week</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> Volunteer Registration Open • 250 spots remaining</span>
+            <!-- Duplicated for Infinite Loop -->
+            <span class="ticker-item"><span class="ticker-dot"></span> 1,200 meals served today in rural Odisha</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> Medical camp active in Rajasthan — 340 patients treated</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> ₹50 Lakh raised in Winter Donation Drive</span>
+            <span class="ticker-item"><span class="ticker-dot"></span> Clean Water Station active in Maharashtra — 500+ families supplied</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ════ HOW IT WORKS ════ -->
+  <section class="section section-alt" style="border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-route"></i> The System</div>
+        <h2 class="section-title">Three Steps to <span>Telemetry Transparency</span></h2>
+        <p class="section-desc">We map financial contributions directly to verified physical outposts. Here is how your support deploys.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:30px;" class="split-layout">
+        <div class="glass-card" style="padding:40px; text-align:center;">
+          <div style="width:54px; height:54px; border-radius:50%; background:var(--primary-light); color:var(--primary); font-size:1.25rem; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#fff; text-transform:uppercase; margin-bottom:12px;">01. Deploy Support</h3>
+          <p style="font-size:0.85rem; color:var(--text-sec); line-height:1.65;">Select a campaign allocation—digital classrooms, pediatric surgical slots, water micro-plants, or hot kitchen menus.</p>
+        </div>
+        <div class="glass-card" style="padding:40px; text-align:center;">
+          <div style="width:54px; height:54px; border-radius:50%; background:rgba(6, 182, 212, 0.12); color:var(--secondary); font-size:1.25rem; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+            <i class="fas fa-hashtag"></i>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#fff; text-transform:uppercase; margin-bottom:12px;">02. Receive Tracker Hash</h3>
+          <p style="font-size:0.85rem; color:var(--text-sec); line-height:1.65;">Your contribution generates a unique cryptographic transaction ledger hash on our public compliance registry.</p>
+        </div>
+        <div class="glass-card" style="padding:40px; text-align:center;">
+          <div style="width:54px; height:54px; border-radius:50%; background:rgba(6, 182, 212, 0.12); color:var(--accent); font-size:1.25rem; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+            <i class="fas fa-satellite-dish"></i>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#fff; text-transform:uppercase; margin-bottom:12px;">03. Inspect Tickers</h3>
+          <p style="font-size:0.85rem; color:var(--text-sec); line-height:1.65;">Log into the StackPortal with your hash to track classroom check-ins, water cartridge health, or daily ingredient levels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ IMPACT INTRODUCTION ════ -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1.1fr 0.9fr; gap:60px; align-items:center;" class="split-layout">
+        <div class="reveal">
+          <div class="section-tag"><i class="fas fa-compass"></i> Our Mandate</div>
+          <h2 class="section-title">Bringing Hope and <span>Uplifting Communities</span></h2>
+          <p style="color:var(--text-sec); font-size:1.05rem; line-height:1.8; margin-bottom:24px;">
+            Stackly Global is a transparent, metrics-driven humanitarian organization. We set up physical grids of care—combining schools, pediatric surgical centers, clean water micro-filtration setups, and nutrition kitchens to build resilient futures for underprivileged communities.
+          </p>
+          <p style="color:var(--text-sec); font-size:1.05rem; line-height:1.8; margin-bottom:32px;">
+            Our structure guarantees audit integrity. Every donation is mapped to a physical outcome (school days funded, water liters dispensed, meals cooked), showing you exactly where and how your generosity makes a difference.
+          </p>
+          <div style="display:flex; gap:16px; flex-wrap:wrap;">
+            <a href="about.html" class="btn btn-primary"><i class="fas fa-book-open"></i> Our Inception</a>
+            <a href="volunteer.html" class="btn btn-outline"><i class="fas fa-hands-holding"></i> Become Volunteer</a>
+          </div>
+        </div>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;" class="stats-card-grid">
+          <div class="glass-card" style="padding:30px; text-align:center;">
+            <div style="font-size:2rem; color:var(--primary); margin-bottom:12px;"><i class="fas fa-graduation-cap"></i></div>
+            <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-display);" data-counter data-target="120400" data-suffix="">0</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:8px;">Children Educated</div>
+          </div>
+          <div class="glass-card" style="padding:30px; text-align:center;">
+            <div style="font-size:2rem; color:var(--secondary); margin-bottom:12px;"><i class="fas fa-stethoscope"></i></div>
+            <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-display);" data-counter data-target="50240" data-suffix="">0</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:8px;">Patients Treated</div>
+          </div>
+          <div class="glass-card" style="padding:30px; text-align:center;">
+            <div style="font-size:2rem; color:var(--accent); margin-bottom:12px;"><i class="fas fa-droplet"></i></div>
+            <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-display);" data-counter data-target="82" data-suffix="">0</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:8px;">Water Plants Built</div>
+          </div>
+          <div class="glass-card" style="padding:30px; text-align:center;">
+            <div style="font-size:2rem; color:var(--primary); margin-bottom:12px;"><i class="fas fa-bowl-rice"></i></div>
+            <div style="font-size:2.2rem; font-weight:800; font-family:var(--font-display);" data-counter data-target="1254300" data-suffix="">0</div>
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:8px;">Meals Served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ════ LIVE TELEMETRY PREVIEW WIDGET ════ -->
+  <section class="section" style="background: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.04) 0%, transparent 60%), var(--bg-surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 0.95fr 1.05fr; gap:60px; align-items:center;" class="split-layout">
+        
+        <div>
+          <div class="section-tag"><i class="fas fa-satellite"></i> Telemetry Sync</div>
+          <h2 class="section-title">Telemetry Feeds, <span>Direct to You</span></h2>
+          <p style="color:var(--text-sec); font-size:1.05rem; line-height:1.8; margin-bottom:24px;">
+            We do not ask for blind trust. Every Stackly deployment outpost is fitted with IoT hardware, cellular micro-links, and Starlink sat-receivers to broadcast telemetry direct to our members.
+          </p>
+          <p style="color:var(--text-sec); font-size:1.05rem; line-height:1.8; margin-bottom:32px;">
+            Sponsor a water station, kitchen, or classroom and inspect real-time flow charts, vaccine cooler logs, or student registries directly inside your Member Dashboard.
+          </p>
+          <div style="display:flex; gap:16px; flex-wrap:wrap;">
+            <a href="login.html" class="btn btn-cyan"><i class="fas fa-sign-in-alt"></i> Access StackPortal</a>
+            <a href="programs.html" class="btn btn-ghost"><i class="fas fa-list"></i> Search Outposts</a>
+          </div>
+        </div>
+
+        <!-- Glass Telemetry Preview Card -->
+        <div class="glass-card" style="padding:40px; position:relative; overflow:hidden;" class="reveal">
+          <div class="glow-orb" style="width:200px; height:200px; background:var(--accent); opacity:0.06; top:20px; right:20px;"></div>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:24px;">
+            <div>
+              <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#fff; text-transform:uppercase;">Outpost #4 (RO Plant)</h4>
+              <span style="font-size:0.75rem; color:var(--text-sec);">Jodhpur District, Rajasthan • 26.23° N, 73.02° E</span>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; font-size:0.68rem; font-weight:800; padding:5px 12px; border-radius:var(--radius-full); background:rgba(6, 182, 212, 0.12); color:var(--accent); border:1px solid var(--accent-glow); text-transform:uppercase; letter-spacing:1px;">
+              <span style="width:6px; height:6px; background:var(--accent); border-radius:50%; animation:pulse-glow 1.5s infinite;"></span> Live
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:24px; text-align:center;">
+            <div style="background:rgba(255,255,255,0.01); border:1px solid var(--border); padding:16px 10px; border-radius:var(--radius);">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; display:block;">pH Index</span>
+              <strong style="font-family:var(--font-display); font-size:1.15rem; color:#fff; display:block; margin-top:6px;">7.2</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.01); border:1px solid var(--border); padding:16px 10px; border-radius:var(--radius);">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; display:block;">Battery</span>
+              <strong style="font-family:var(--font-display); font-size:1.15rem; color:var(--secondary); display:block; margin-top:6px;">94%</strong>
+            </div>
+            <div style="background:rgba(255,255,255,0.01); border:1px solid var(--border); padding:16px 10px; border-radius:var(--radius);">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase; display:block;">RO Cartridge</span>
+              <strong style="font-family:var(--font-display); font-size:1.15rem; color:var(--primary); display:block; margin-top:6px;">87%</strong>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.01); border:1px solid var(--border); border-radius:var(--radius); padding:20px; text-align:center;">
+            <span style="font-size:0.75rem; color:var(--text-sec); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px;">Water Dispensed (Cumulative)</span>
+            <strong style="font-family:var(--font-display); font-size:1.8rem; color:var(--accent); font-weight:850; display:block; line-height:1;" id="homeFlowCounter">24,560.8 L</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ PILLARS OF ACTION ════ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-heart"></i> Focus Areas</div>
+        <h2 class="section-title">Four Pillars of <span>Community Care</span></h2>
+        <p class="section-desc">We channel resources into targeted grids of local aid, fostering sustainable growth and health for generations to come.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:24px;" class="split-layout">
+        <!-- Card 1: Education -->
+        <div class="glass-card" style="overflow:hidden; display:flex; flex-direction:column;">
+          <img src="images/education_hero.webp" alt="Digital Classrooms" style="height:180px; width:100%; object-fit:cover;"/>
+          <div style="padding:24px; display:flex; flex-direction:column; flex:1;">
+            <h3 style="font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:12px; color:#fff;">01. Digital Classrooms</h3>
+            <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:20px; line-height:1.6;">Equipping remote schools with solar-powered tablet labs, books, and training local teachers in STEM methods.</p>
+            <a href="programs.html" class="btn btn-ghost btn-sm" style="margin-top:auto; justify-content:center;">Explore Schools</a>
+          </div>
+        </div>
+
+        <!-- Card 2: Healthcare -->
+        <div class="glass-card" style="overflow:hidden; display:flex; flex-direction:column;">
+          <img src="images/medical_hero.webp" alt="Pediatric Healthcare" style="height:180px; width:100%; object-fit:cover;"/>
+          <div style="padding:24px; display:flex; flex-direction:column; flex:1;">
+            <h3 style="font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:12px; color:#fff;">02. Pediatric Funding</h3>
+            <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:20px; line-height:1.6;">Sponsoring heart surgeries, providing cleft palate operations, and stocking mobile clinics in poor sectors.</p>
+            <a href="programs.html" class="btn btn-ghost btn-sm" style="margin-top:auto; justify-content:center;">Explore Clinics</a>
+          </div>
+        </div>
+
+        <!-- Card 3: Clean Water -->
+        <div class="glass-card" style="overflow:hidden; display:flex; flex-direction:column;">
+          <img src="images/water_hero.webp" alt="Water micro-plants" style="height:180px; width:100%; object-fit:cover;"/>
+          <div style="padding:24px; display:flex; flex-direction:column; flex:1;">
+            <h3 style="font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:12px; color:#fff;">03. Clean Water Stations</h3>
+            <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:20px; line-height:1.6;">Installing solar micro-plants that filter groundwater, removing contaminants to protect rural families from diseases.</p>
+            <a href="programs.html" class="btn btn-ghost btn-sm" style="margin-top:auto; justify-content:center;">Explore Water</a>
+          </div>
+        </div>
+
+        <!-- Card 4: Hunger Relief -->
+        <div class="glass-card" style="overflow:hidden; display:flex; flex-direction:column;">
+          <img src="images/hunger_hero.webp" alt="ZeroHunger Kitchens" style="height:180px; width:100%; object-fit:cover;"/>
+          <div style="padding:24px; display:flex; flex-direction:column; flex:1;">
+            <h3 style="font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:12px; color:#fff;">04. Nutrition Hubs</h3>
+            <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:20px; line-height:1.6;">Funding local kitchens that cook and supply free, nutritious hot lunches to school students and families daily.</p>
+            <a href="programs.html" class="btn btn-ghost btn-sm" style="margin-top:auto; justify-content:center;">Explore Hubs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <!-- ════ OUTPOST MILESTONES ════ -->
+  <section class="section" style="border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-timeline"></i> Our Journey</div>
+        <h2 class="section-title">Milestones of <span>Outpost Scaling</span></h2>
+        <p class="section-desc">From our first clinic promise to 140+ active water, learning, and nutrition grids globally.</p>
+      </div>
+
+      <div style="position:relative; max-width:800px; margin:0 auto; padding-left:30px;" class="milestones-timeline">
+        <div style="position:absolute; left:7px; top:10px; bottom:10px; width:2px; background:var(--border);"></div>
+        
+        <div style="position:relative; margin-bottom:40px;">
+          <div style="position:absolute; left:-30px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--primary); border:4px solid var(--bg); box-shadow:0 0 8px var(--primary-glow);"></div>
+          <div style="padding-left:14px;">
+            <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:var(--primary); text-transform:uppercase;">2012 — The Promise</h4>
+            <p style="font-size:0.88rem; color:var(--text-sec); line-height:1.6; margin-top:4px;">Founded by Dr. Anita Sharma in Kochi to coordinate emergency pediatric surgery funds for families waiting on critical clinical slots.</p>
+          </div>
+        </div>
+        <div style="position:relative; margin-bottom:40px;">
+          <div style="position:absolute; left:-30px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--secondary); border:4px solid var(--bg); box-shadow:0 0 8px var(--secondary-glow);"></div>
+          <div style="padding-left:14px;">
+            <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:var(--secondary); text-transform:uppercase;">2016 — The First Water Station</h4>
+            <p style="font-size:0.88rem; color:var(--text-sec); line-height:1.6; margin-top:4px;">Designed and engineered solar-powered reverse osmosis filtration plants in rural Jodhpur villages suffering arsenic water contamination.</p>
+          </div>
+        </div>
+        <div style="position:relative; margin-bottom:40px;">
+          <div style="position:absolute; left:-30px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--accent); border:4px solid var(--bg); box-shadow:0 0 8px var(--accent-glow);"></div>
+          <div style="padding-left:14px;">
+            <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:var(--accent); text-transform:uppercase;">2020 — Kitchen Hub Scaling</h4>
+            <p style="font-size:0.88rem; color:var(--text-sec); line-height:1.6; margin-top:4px;">Launched ZeroHunger localized community kitchens to cook and distribute hot vegetable meal boxes during local supply disruptions.</p>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div style="position:absolute; left:-30px; top:4px; width:16px; height:16px; border-radius:50%; background:var(--primary); border:4px solid var(--bg); box-shadow:0 0 8px var(--primary-glow);"></div>
+          <div style="padding-left:14px;">
+            <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:var(--primary); text-transform:uppercase;">2024 — Starlink forest Classrooms</h4>
+            <p style="font-size:0.88rem; color:var(--text-sec); line-height:1.6; margin-top:4px;">Equipped remote Mayurbhanj jungle schools with photovoltaic battery cells and Starlink terminals for daily tablet curriculum modules.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ INTERACTIVE IMPACT CALCULATOR ════ -->
+  <section class="section" style="background: radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.05) 0%, transparent 60%);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fas fa-calculator"></i> Impact Matrix</div>
+        <h2 class="section-title">Calculate Your <span>Humanitarian Footprint</span></h2>
+        <p class="section-desc">Drag the slide controller to allocate funding amounts and watch Stackly metrics report the direct outputs in real-time.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1.1fr; gap:60px; align-items:center;" class="split-layout">
+        
+        <!-- Slider Input Box -->
+        <div class="glass-card" style="padding:40px;">
+          <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Fund Allocation Size</h4>
+          <p style="color:var(--text-sec); font-size:0.88rem; margin-bottom:20px;">Move the slider to configure your contribution value.</p>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="color:var(--text-muted); font-size:0.8rem; font-weight:700;">Contribution:</span>
+            <strong style="font-family:var(--font-display); font-size:1.6rem; color:var(--primary); font-weight:850;" id="calc-amount-label">₹3,000</strong>
+          </div>
+          
+          <input type="range" min="500" max="25000" step="500" value="3000" class="slider-range" id="calcSlider"/>
+          
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); font-weight:700;">
+            <span>Min: ₹500</span>
+            <span>Max: ₹25,000</span>
+          </div>
+          
+          <div style="margin-top:30px; text-align:center;">
+            <a href="donate.html?amount=3000" id="calcDonateBtn" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-heart"></i> Deploy This Impact</a>
+          </div>
+        </div>
+
+        <!-- Output Metric Cards -->
+        <div style="display:grid; grid-template-columns: 1fr; gap:16px;">
+          
+          <div class="glass-card" style="padding:24px; display:flex; align-items:center; gap:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0;">
+              <i class="fas fa-school"></i>
+            </div>
+            <div>
+              <strong style="font-family:var(--font-display); font-size:1.35rem; color:#fff; display:block;" id="calc-school">25 Days</strong>
+              <span style="font-size:0.82rem; color:var(--text-sec);">Sponsors digital STEM schooling, solar tablet hubs, and teacher logs.</span>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:24px; display:flex; align-items:center; gap:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:rgba(6, 182, 212, 0.12); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0;">
+              <i class="fas fa-droplet"></i>
+            </div>
+            <div>
+              <strong style="font-family:var(--font-display); font-size:1.35rem; color:#fff; display:block;" id="calc-water">15,600 Liters</strong>
+              <span style="font-size:0.82rem; color:var(--text-sec);">Solar micro-filter water volume supplied to families removing lead & lead.</span>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:24px; display:flex; align-items:center; gap:20px;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--secondary-light); color:var(--secondary); display:flex; align-items:center; justify-content:center; font-size:1.25rem; flex-shrink:0;">
+              <i class="fas fa-bowl-rice"></i>
+            </div>
+            <div>
+              <strong style="font-family:var(--font-display); font-size:1.35rem; color:#fff; display:block;" id="calc-meals">50 Meals</strong>
+              <span style="font-size:0.82rem; color:var(--text-sec);">Daily warm, nutritious pediatric kitchen lunch plates served in slums.</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ════ VETTING PARTNERS ════ -->
+  <section class="section section-alt" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 50px 0;">
+    <div class="container" style="text-align:center;">
+      <h5 style="font-family:var(--font-display); font-size:0.7rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:2px; margin-bottom:24px;">Vetted compliance & operations partners</h5>
+      <div style="display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:30px; opacity:0.65;" class="partners-row">
+        <div style="font-family:var(--font-display); font-weight:800; font-size:0.88rem; color:var(--text-sec);"><i class="fas fa-handshake-angle" style="color:var(--primary); margin-right:6px;"></i> ROTARY GLOBAL</div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:0.88rem; color:var(--text-sec);"><i class="fas fa-circle-check" style="color:var(--secondary); margin-right:6px;"></i> WHO COMPLIANT</div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:0.88rem; color:var(--text-sec);"><i class="fas fa-circle-h" style="color:var(--accent); margin-right:6px;"></i> RED CROSS COOP</div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:0.88rem; color:var(--text-sec);"><i class="fas fa-graduation-cap" style="color:var(--primary); margin-right:6px;"></i> UNICEF ALIGNED</div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:0.88rem; color:var(--text-sec);"><i class="fas fa-shield-halved" style="color:var(--secondary); margin-right:6px;"></i> 501(C)(3) AUDITED</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════ NEWSLETTER SECTION ════ -->
+  <section class="section" style="background:radial-gradient(circle at center, rgba(37, 99, 235, 0.08) 0%, var(--bg) 100%);">
+    <div class="container" style="max-width:800px; text-align:center;">
+      <div class="glass-card" style="padding:60px 40px; border-color: rgba(37, 99, 235, 0.2);">
+        <div style="width:64px; height:64px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 24px;">
+          <i class="fas fa-paper-plane"></i>
+        </div>
+        <h2 style="font-family:var(--font-display); font-size:2rem; font-weight:800; margin-bottom:14px; color:#fff;">Keep Track of Our Outposts</h2>
+        <p style="color:var(--text-sec); font-size:1rem; line-height:1.7; margin-bottom:36px; max-width:560px; margin-left:auto; margin-right:auto;">
+          Subscribe to our bi-weekly Stackly Dispatch. Get telemetry logs, water plant maintenance updates, and school campaign reports.
+        </p>
+        <form class="newsletter-form" style="max-width:500px; margin:0 auto; display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="email" class="form-input" placeholder="Enter your email address" required style="flex:1;"/>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <a href="index.html" class="nav-logo" style="font-size:1.3rem;">
+              <img src="images/logo.webp" alt="Stackly Global Logo"/>
+              
+            </a>
+          </div>
+          <p class="footer-desc">A transparent metrics-driven humanitarian platform mapping donations directly to local healthcare, nutrition, and schooling outcomes.</p>
+                    <div class="footer-socials">
+            <a href="404.html" class="footer-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="Twitter X"><i class="fab fa-x-twitter"></i></a>
+            <a href="404.html" class="footer-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our Programs</a></li>
+            <li><a href="volunteer.html" class="footer-link"><i class="fas fa-chevron-right"></i> Volunteers</a></li>
+            <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="contact.html" class="footer-link"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Focus Areas</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Digital Schooling</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pediatric Care</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Clean Water Plants</a></li>
+            <li><a href="programs.html" class="footer-link"><i class="fas fa-chevron-right"></i> Nutrition Hubs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Dispatch</h4>
+          <p style="font-size:0.88rem; color:var(--text-sec); margin-bottom:16px;">Subscribe for fast, monthly audit updates and school diaries.</p>
+          <form class="newsletter-form">
+            <input type="email" class="form-input" placeholder="Your Email Address" required/>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Stackly Global Foundation. All rights reserved. Registered 501(c)(3) nonprofit.</div>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+          <a href="#" class="footer-bottom-link">Audit Reports</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vendor Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+  <!-- Custom Script -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+
